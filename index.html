@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Campus guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="3D campus view"></canvas>
+
+<div id="top">
+  <button id="where" class="panel bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Where do you want to go?</span></button>
+  <div id="nav" class="panel bar" hidden>
+    <div class="arr"><svg id="ar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11 12 4.5 18.5 11"/></svg><svg id="ok" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg></div>
+    <div class="nt"><div id="instr"></div><div id="meta"></div></div>
+    <button id="change" class="ghost">Change</button>
+    <button id="clear" class="x" aria-label="End route"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="behind" class="pill" hidden>The blue line is behind you</div>
+</div>
+
+<div id="list" class="panel" hidden>
+  <input id="q" type="search" placeholder="Search places" autocomplete="off" aria-label="Search places">
+  <div id="items"></div>
+</div>
+
+<div id="joy" aria-label="Joystick: drag to walk"><div id="knob"></div></div>
+<div id="br">
+  <button id="me" class="panel round" title="Back to my location" aria-label="Back to my location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <canvas id="mm" aria-label="Minimap"></canvas>
+</div>
+
+<div id="hint" hidden>Drag the screen to look around</div>
+<div id="toast" class="panel" hidden></div>
+
+<div id="start" class="panel">
+  <h1>Find your way around campus</h1>
+  <p>You start where you are standing. Walk with the joystick, drag the screen to look around, and follow the blue line.</p>
+  <button id="gps" class="primary">Start from my location</button>
+  <div class="lbl">Or choose where you are</div>
+  <div id="spots" class="chips"></div>
+  <p id="err" class="note" hidden></p>
+  <p class="note">This is a sample campus for the demo. The college's own 3D scan replaces it.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
